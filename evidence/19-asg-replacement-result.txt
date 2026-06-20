@@ -1,0 +1,121 @@
+Extract from the PowerShell test log after terminating one ASG instance.
+It shows the new instance becoming healthy and the ASG returning to two InService instances.
+
+ost=dima-final-wp-mysql.c3guiw6medzd.us-east-1.rds.amazonaws.com
+database_name=wordpressdb
+
+ok
+project=wordpress-alb-asg-rds
+name_prefix=dima-final-wp
+instance_id=i-0e4d3dbef4dbf021e
+availability_zone=us-east-1b
+database_host=dima-final-wp-mysql.c3guiw6medzd.us-east-1.rds.amazonaws.com
+database_name=wordpressdb
+
+ok
+project=wordpress-alb-asg-rds
+name_prefix=dima-final-wp
+instance_id=i-0e4d3dbef4dbf021e
+availability_zone=us-east-1b
+database_host=dima-final-wp-mysql.c3guiw6medzd.us-east-1.rds.amazonaws.com
+database_name=wordpressdb
+
+ok
+project=wordpress-alb-asg-rds
+name_prefix=dima-final-wp
+instance_id=i-0e4d3dbef4dbf021e
+availability_zone=us-east-1b
+database_host=dima-final-wp-mysql.c3guiw6medzd.us-east-1.rds.amazonaws.com
+database_name=wordpressdb
+
+ok
+project=wordpress-alb-asg-rds
+name_prefix=dima-final-wp
+instance_id=i-0e4d3dbef4dbf021e
+availability_zone=us-east-1b
+database_host=dima-final-wp-mysql.c3guiw6medzd.us-east-1.rds.amazonaws.com
+database_name=wordpressdb
+
+ok
+project=wordpress-alb-asg-rds
+name_prefix=dima-final-wp
+instance_id=i-0e4d3dbef4dbf021e
+availability_zone=us-east-1b
+database_host=dima-final-wp-mysql.c3guiw6medzd.us-east-1.rds.amazonaws.com
+database_name=wordpressdb
+
+ok
+project=wordpress-alb-asg-rds
+name_prefix=dima-final-wp
+instance_id=i-0e4d3dbef4dbf021e
+availability_zone=us-east-1b
+database_host=dima-final-wp-mysql.c3guiw6medzd.us-east-1.rds.amazonaws.com
+database_name=wordpressdb
+
+ok
+project=wordpress-alb-asg-rds
+name_prefix=dima-final-wp
+instance_id=i-0e4d3dbef4dbf021e
+availability_zone=us-east-1b
+database_host=dima-final-wp-mysql.c3guiw6medzd.us-east-1.rds.amazonaws.com
+database_name=wordpressdb
+
+ok
+project=wordpress-alb-asg-rds
+name_prefix=dima-final-wp
+instance_id=i-0e4d3dbef4dbf021e
+availability_zone=us-east-1b
+database_host=dima-final-wp-mysql.c3guiw6medzd.us-east-1.rds.amazonaws.com
+database_name=wordpressdb
+
+PS C:\Dankook\AWS\semester-final-project-RazumenkoDS> do {
+>>   Start-Sleep -Seconds 20
+>>   aws elbv2 describe-target-health `
+>>     --target-group-arn $targetGroupArn `
+>>     --query 'TargetHealthDescriptions[].{InstanceId:Target.Id,State:TargetHealth.State}' `
+>>     --output table
+>> } while ((aws elbv2 describe-target-health `
+>>   --target-group-arn $targetGroupArn `
+>>   --query 'length(TargetHealthDescriptions[?TargetHealth.State==`healthy`])' `
+>>   --output text) -lt 2)
+--------------------------------------
+|        DescribeTargetHealth        |
++----------------------+-------------+
+|      InstanceId      |    State    |
++----------------------+-------------+
+|  i-0ad411663c4e749d6 |  unhealthy  |
+|  i-0e4d3dbef4dbf021e |  healthy    |
++----------------------+-------------+
+
+--------------------------------------
+|        DescribeTargetHealth        |
++----------------------+-------------+
+|      InstanceId      |    State    |
++----------------------+-------------+
+|  i-0ad411663c4e749d6 |  unhealthy  |
+|  i-0e4d3dbef4dbf021e |  healthy    |
++----------------------+-------------+
+
+------------------------------------
+|       DescribeTargetHealth       |
++----------------------+-----------+
+|      InstanceId      |   State   |
++----------------------+-----------+
+|  i-0ad411663c4e749d6 |  healthy  |
+|  i-0e4d3dbef4dbf021e |  healthy  |
++----------------------+-----------+
+
+PS C:\Dankook\AWS\semester-final-project-RazumenkoDS>
+PS C:\Dankook\AWS\semester-final-project-RazumenkoDS> aws autoscaling describe-auto-scaling-groups `
+>>   --auto-scaling-group-names $asgName `
+>>   --query 'AutoScalingGroups[0].Instances[].{InstanceId:InstanceId,AZ:AvailabilityZone,Lifecycle:LifecycleState,Health:HealthStatus}' `
+>>   --output table
+-------------------------------------------------------------------
+|                    DescribeAutoScalingGroups                    |
++------------+------------+-----------------------+---------------+
+|     AZ     |  Health    |      InstanceId       |   Lifecycle   |
++------------+------------+-----------------------+---------------+
+|  us-east-1a|  Unhealthy |  i-05ca6b991253a475f  |  Terminating  ||  us-east-1a|  Healthy   |  i-0ad411663c4e749d6  |  InService    ||  us-east-1b|  Healthy   |  i-0e4d3dbef4dbf021e  |  InService    |+------------+------------+-----------------------+---------------+
+
+PS C:\Dankook\AWS\semester-final-project-RazumenkoDS>
+

@@ -1,0 +1,27 @@
+# Terraform local working files and state. State can contain RDS credentials.
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Local variable and plan files.
+*.tfvars
+!terraform.tfvars.example
+plan.out
+
+# Credentials, keys, and private environment files.
+.env
+.env.*
+*.pem
+*.key
+
+# OS/editor files.
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local command logs
+PS.log
+evidence/terminal-session.log

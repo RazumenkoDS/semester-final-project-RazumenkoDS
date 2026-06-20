@@ -1,0 +1,31 @@
+Semester Final Project — Completed
+
+Title:
+Highly Available WordPress on AWS with ALB, Auto Scaling Group, and private RDS MySQL
+
+Student:
+Dmitrii Razumenko
+AMS Cloud Computing
+
+Completed:
+- Terraform validated successfully.
+- Terraform plan: 11 resources to add.
+- Terraform apply: 11 resources added.
+- Public ALB deployed across us-east-1a and us-east-1b.
+- ASG maintained two WordPress EC2 instances.
+- Both initial ALB targets were healthy.
+- Repeated ALB health checks reached both backend instance IDs.
+- PHP-to-RDS check returned db-ok.
+- WordPress Dashboard opened through the ALB URL.
+- RDS MySQL was available and private.
+- Port 3306 accepted traffic only from the WordPress security group.
+- Fault-tolerance test succeeded: one ASG instance was terminated, ALB traffic continued, and a replacement target became healthy.
+
+Documentation:
+- README.md: verified summary and architecture
+- commands.md: Key output + Interpretation + evidence link for every command section
+- report.md: project report
+- evidence/: screenshots and terminal session log
+
+Important:
+The live AWS resources have not been destroyed. Run terraform destroy only after GitHub push and instructor review.

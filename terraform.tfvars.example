@@ -1,0 +1,23 @@
+aws_region  = "us-east-1"
+name_prefix = "dima-final-wp"
+
+# Web-tier HA: two instances initially, with controlled scale-out to four.
+instance_type        = "t3.micro"
+asg_min_size         = 2
+asg_desired_capacity = 2
+asg_max_size         = 4
+cpu_target_utilization = 60
+
+# Private RDS MySQL. The default is intentionally low-cost for the lab.
+db_instance_class          = "db.t3.micro"
+db_allocated_storage       = 20
+db_name                    = "wordpressdb"
+db_master_username         = "wpadmin"
+db_multi_az                = false
+db_backup_retention_days   = 0
+wordpress_table_prefix     = "wp_"
+
+# Do NOT put secrets in this file.
+# Set both environment variables in PowerShell before terraform plan/apply:
+# $env:TF_VAR_db_master_password = 'Use-A-Unique-Lab-Password-Here'
+# $env:TF_VAR_wordpress_auth_salt = 'Use-At-Least-32-Allowed-Characters-For-Shared-WordPress-Salts'
