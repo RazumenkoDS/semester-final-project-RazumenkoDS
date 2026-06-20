@@ -1,7 +1,7 @@
 # Semester Final Project — Highly Available WordPress on AWS
 
 **Student:** Dmitrii Razumenko  
-**Course:** AMS Cloud Computing  
+**Course:** AWS Cloud Computing  
 **Deployment:** Terraform + AWS CLI  
 **Project type:** Extension of completed WordPress, ALB/HA, and RDS assessments
 
